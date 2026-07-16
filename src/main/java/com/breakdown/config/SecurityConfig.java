@@ -42,13 +42,16 @@ public class SecurityConfig {
                 .requestMatchers(
                     "/",
                     "/index.html",
+                    "/login",
+                    "/create-account",
+                    "/register",
                     "/favicon.ico",
                     "/manifest.json",
                     "/static/**",
                     "/css/**",
                     "/js/**",
                     "/assets/**"
-                ).permitAll()
+                ).permitAll()    
                 .requestMatchers("/api/user/**").hasAnyAuthority("USER", "ADMIN")
                 .requestMatchers("/api/admin/**").hasAuthority("ADMIN")
                 .requestMatchers("/api/mechanic/**").hasAnyAuthority("MECHANIC", "ADMIN")
